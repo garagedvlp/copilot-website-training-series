@@ -1,0 +1,19 @@
+name: Rename training aids
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename PDFs
+        run: |
+          git config user.name "garagedvlp"
+          git config user.email "garagedvlp@gmail.com"
+          git mv part-1-beginner/beginner-aid.pdf part-1-beginner/Copilot_Website_Training_Aid.pdf
+          git mv part-2-intermediate/intermediate-aid.pdf part-2-intermediate/Copilot_Intermediate_HTML_CSS_JS_Training_Aid.pdf
+          git mv part-3-advanced/advanced-aid.pdf part-3-advanced/Copilot_Advanced_Full_Stack_Database_Training.pdf
+          git commit -m "Rename training aids to final names"
+          git push
